@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works (Variant C) | GildedBox</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* Variant C: Fork Flow */
+
+    /* Main flow stepper */
+    .flow-section {
+      padding: var(--space-2xl) 0;
+    }
+
+    .flow-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .flow-header h2 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: var(--space-sm);
+    }
+
+    .flow-stepper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .flow-step {
+      flex: 1;
+      max-width: 180px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Connecting lines */
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: calc(50% + 30px);
+      width: calc(100% - 60px);
+      height: 2px;
+      background: var(--color-border);
+    }
+
+    .flow-step.has-fork::after {
+      display: none;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--color-black);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 auto var(--space-md);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Fork step special styling */
+    .fork-container {
+      flex: 1.5;
+      max-width: 280px;
+      position: relative;
+    }
+
+    .fork-step {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .fork-branches {
+      display: flex;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    /* Fork visual connector */
+    .fork-branches::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 20px;
+      background: var(--color-border);
+    }
+
+    .fork-branch {
+      flex: 1;
+      padding: var(--space-md);
+      border: 2px solid var(--color-border);
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .fork-branch:hover {
+      border-color: var(--color-gb-blue);
+      transform: translateY(-2px);
+    }
+
+    .fork-branch.primary {
+      background: var(--color-black);
+      border-color: var(--color-black);
+      color: var(--color-white);
+    }
+
+    .fork-branch.primary:hover {
+      background: #333;
+    }
+
+    .fork-branch-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+      opacity: 0.7;
+    }
+
+    .fork-branch.primary .fork-branch-label {
+      color: var(--color-gb-blue);
+    }
+
+    .fork-branch-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .fork-branch-desc {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      line-height: 1.3;
+    }
+
+    /* Arrow from fork to next step */
+    .fork-container::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      right: -40px;
+      width: 40px;
+      height: 2px;
+      background: var(--color-border);
+    }
+
+    /* Benefits strip */
+    .benefits-strip {
+      background: var(--color-bg-light);
+      padding: var(--space-lg) 0;
+      margin-top: var(--space-xl);
+    }
+
+    .benefits-strip-inner {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+
+    .benefit-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .benefit-badge svg {
+      width: 20px;
+      height: 20px;
+      color: var(--color-gb-blue);
+    }
+
+    .benefit-badge .check {
+      color: var(--color-gb-blue);
+      font-weight: bold;
+    }
+
+    /* Detailed breakdown */
+    .breakdown-section {
+      padding: var(--space-2xl) 0;
+      background: var(--color-white);
+    }
+
+    .breakdown-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-md);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .breakdown-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .flow-stepper {
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+      }
+      .flow-step:not(:last-child)::after {
+        display: none;
+      }
+      .fork-container::after {
+        display: none;
+      }
+    }
+
+    .breakdown-item {
+      text-align: center;
+      padding: var(--space-lg);
+      background: var(--color-bg-light);
+      border-radius: 8px;
+    }
+
+    .breakdown-item .number {
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--color-gb-blue);
+      margin-bottom: var(--space-xs);
+    }
+
+    .breakdown-item .title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    .breakdown-item .desc {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Variant badge */
+    .variant-badge {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: #9333ea;
+      color: white;
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="variant-badge">VARIANT C: Fork Flow</div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo-white.svg" alt="GildedBox">
+        </a>
+        <nav class="nav">
+          <a href="#" class="nav-link">Gifts</a>
+          <a href="#" class="nav-link">Portal</a>
+          <div class="nav-item">
+            <a href="#" class="nav-link active">Explore</a>
+            <div class="nav-dropdown">
+              <a href="about.html">About</a>
+              <a href="how-it-works.html">How It Works</a>
+              <a href="customer-stories.html">Customer Stories</a>
+              <a href="contact.html">Contact Us</a>
+            </div>
+          </div>
+          <a href="contact.html" class="nav-cta">Book a Meeting</a>
+        </nav>
+        <button class="nav-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero hero-short" style="background-image: url('https://cdn.gildedbox.com/img/home/unboxing.1686157961.jpg');">
+    <div class="hero-content">
+      <h1>Simple Process. Premium Results.</h1>
+      <p>Five steps to a perfect gift — with options at every turn.</p>
+    </div>
+  </section>
+
+  <!-- Flow with Fork -->
+  <section class="flow-section bg-white">
+    <div class="container">
+      <div class="flow-header">
+        <h2>How It Works</h2>
+      </div>
+
+      <div class="flow-stepper">
+        <!-- Step 1: Select -->
+        <div class="flow-step">
+          <div class="step-number">1</div>
+          <div class="step-title">Select</div>
+          <div class="step-desc">Browse catalog, pick a gift</div>
+        </div>
+
+        <!-- Step 2: Brand -->
+        <div class="flow-step">
+          <div class="step-number">2</div>
+          <div class="step-title">Brand</div>
+          <div class="step-desc">Upload your logo</div>
+        </div>
+
+        <!-- Step 3: Design (Fork) -->
+        <div class="fork-container">
+          <div class="fork-step">
+            <div class="step-number">3</div>
+            <div class="step-title">Design</div>
+          </div>
+
+          <div class="fork-branches">
+            <a href="#" class="fork-branch primary">
+              <div class="fork-branch-label">Quick</div>
+              <div class="fork-branch-title">Pick from 3</div>
+              <div class="fork-branch-desc">Auto-generated designs</div>
+            </a>
+            <a href="contact.html" class="fork-branch">
+              <div class="fork-branch-label">Custom</div>
+              <div class="fork-branch-title">Work with us</div>
+              <div class="fork-branch-desc">Fully custom design</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Step 4: Personalize -->
+        <div class="flow-step">
+          <div class="step-number">4</div>
+          <div class="step-title">Personalize</div>
+          <div class="step-desc">Names, messages, QR videos</div>
+        </div>
+
+        <!-- Step 5: Send -->
+        <div class="flow-step">
+          <div class="step-number">5</div>
+          <div class="step-title">Send</div>
+          <div class="step-desc">We ship to your recipients</div>
+        </div>
+      </div>
+
+      <!-- Benefits strip -->
+      <div class="benefits-strip">
+        <div class="benefits-strip-inner">
+          <div class="benefit-badge">
+            <span class="check">✓</span> No minimums
+          </div>
+          <div class="benefit-badge">
+            <span class="check">✓</span> Ships worldwide
+          </div>
+          <div class="benefit-badge">
+            <span class="check">✓</span> Fast production
+          </div>
+          <div class="benefit-badge">
+            <span class="check">✓</span> In-house manufacturing
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Breakdown -->
+  <section class="breakdown-section">
+    <div class="container">
+      <div class="breakdown-header">
+        <h2>Step by Step</h2>
+        <p>Here's what happens at each stage</p>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="breakdown-item">
+          <div class="number">01</div>
+          <div class="title">Select</div>
+          <div class="desc">Browse curated gifts from $50 to $500+. Filter by occasion, budget, or recipient.</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div class="number">02</div>
+          <div class="title">Brand</div>
+          <div class="desc">Upload your logo in any format. We handle the rest — sizing, placement, everything.</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div class="number">03</div>
+          <div class="title">Design</div>
+          <div class="desc">Pick from 3 instant options, or talk to us for a fully custom box design.</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div class="number">04</div>
+          <div class="title">Personalize</div>
+          <div class="desc">Add recipient names, initials, personal messages, or video QR codes.</div>
+        </div>
+
+        <div class="breakdown-item">
+          <div class="number">05</div>
+          <div class="title">Send</div>
+          <div class="desc">Enter recipients (1 or 1,000). We produce and ship directly to each one.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to get started?</h2>
+      <p>Most orders ship in days, not weeks.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-primary">Start Gifting</a>
+        <a href="contact.html" class="btn btn-secondary btn-white">Talk to Us First</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/images/logo-white.svg" alt="GildedBox">
+          </div>
+          <p class="footer-tagline">For The Select Few, Envied By Most, Coveted By All</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="customer-stories.html">Customer Stories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>1360 Abbott Ct.<br>Buffalo Grove, IL 60089</p>
+          <p><a href="tel:+18478010345">+1 (847) 801-0345</a></p>
+          <p><a href="mailto:connect@gildedbox.com">connect@gildedbox.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 The GildedBox Company. IPMedia Holdings, Inc.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

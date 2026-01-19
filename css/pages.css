@@ -1,0 +1,163 @@
+/* ============================================
+   GildedBox Demo - Page-Specific Styles
+   ============================================ */
+
+/* Mobile Navigation */
+@media (max-width: 767px) {
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-black);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-normal), visibility var(--transition-normal);
+    z-index: 999;
+  }
+
+  .nav.nav-open {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-link {
+    font-size: 1.25rem;
+  }
+
+  .nav-cta {
+    margin-top: var(--space-md);
+  }
+
+  .nav-toggle {
+    z-index: 1000;
+  }
+
+  .nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+
+/* Hero Variations */
+.hero-short {
+  min-height: 40vh;
+}
+
+.hero-tall {
+  min-height: 80vh;
+}
+
+/* About Page */
+.about-hero {
+  background-position: center 30%;
+}
+
+/* Customer Stories Page */
+.stories-hero {
+  background-position: center 40%;
+}
+
+/* Contact Page */
+.contact-hero {
+  min-height: 45vh;
+}
+
+/* Image handling for case studies */
+.case-study-image img {
+  transition: transform 0.5s ease;
+}
+
+/* Better spacing on mobile */
+@media (max-width: 767px) {
+  .row {
+    gap: var(--space-lg) 0;
+  }
+
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .hero {
+    min-height: 50vh;
+    padding-top: calc(70px + var(--space-xl));
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  .cta-buttons .btn {
+    width: 100%;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .col-md-6 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Print styles */
+@media print {
+  .header,
+  .footer,
+  .cta-section {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: var(--space-lg);
+    background: none !important;
+    color: var(--color-black);
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero * {
+    color: var(--color-black) !important;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nav Restructure v2 — Design Decisions | GildedBox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --font-heading: 'Noto Serif', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --blue: #3B5BDB;
+      --dark: #131313;
+      --gray: #666;
+      --light: #999;
+    }
+    body { font-family: var(--font-body); background: #fafafa; color: var(--dark); line-height: 1.6; }
+    .slide { min-height: 100vh; padding: 80px 40px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #e5e5e5; }
+    .slide-content { max-width: 800px; margin: 0 auto; width: 100%; }
+    .slide-title { background: var(--dark); color: #fff; text-align: center; }
+    .slide-title h1 { font-family: var(--font-heading); font-size: 48px; font-weight: 400; margin-bottom: 16px; }
+    .slide-title .subtitle { font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.7); }
+    .slide h2 { font-family: var(--font-heading); font-size: 32px; font-weight: 400; margin-bottom: 40px; }
+    .slide h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    .page-badge { display: inline-block; background: var(--blue); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 16px; border-radius: 4px; margin-bottom: 24px; }
+
+    .decision { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid #e5e5e5; }
+    .decision:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .decision-title { font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+    .decision-why { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.8; }
+    .decision-why strong { font-weight: 500; color: var(--dark); }
+
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+    .compare-box { padding: 24px; border-radius: 8px; }
+    .compare-box.before { background: #f0f0f0; }
+    .compare-box.after { background: #fff; border: 2px solid var(--blue); }
+    .compare-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light); margin-bottom: 8px; }
+    .compare-box.after .compare-label { color: var(--blue); }
+    .compare-text { font-size: 15px; color: var(--dark); }
+    .compare-box.before .compare-text { color: var(--light); text-decoration: line-through; }
+
+    .slide-dark { background: var(--dark); color: #fff; }
+    .slide-dark h2 { color: #fff; }
+    .slide-dark .decision-why { color: rgba(255,255,255,0.7); }
+    .slide-dark .decision-why strong { color: #fff; }
+
+    @media (max-width: 768px) {
+      .slide { padding: 48px 24px; }
+      .slide h2 { font-size: 28px; }
+      .compare { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Title -->
+  <section class="slide slide-title">
+    <div class="slide-content">
+      <h1>EXPLORE Pages</h1>
+      <p class="subtitle">Why we made these decisions</p>
+    </div>
+  </section>
+
+  <!-- Who We Are -->
+  <section class="slide">
+    <div class="slide-content">
+      <span class="page-badge">Who We Are</span>
+      <h2>Why this structure?</h2>
+
+      <div class="decision">
+        <h3>Why "Who We Are" instead of "About"</h3>
+        <p class="decision-why">
+          "About" pages are skipped. Everyone has one, no one reads them. <strong>"Who We Are" is a question visitors actually ask</strong> — it promises an answer, not a corporate bio.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why numbered statements, not feature cards</h3>
+        <p class="decision-why">
+          Features say "look what we can do." Stories say "here's why we exist." <strong>Premium brands don't sell capabilities — they share beliefs.</strong> The numbered sections (01, 02, 03) create a reading rhythm that feels like a magazine editorial, not a product page.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why "Born from Craft" opens the story</h3>
+        <p class="decision-why">
+          We're not a gifting startup that outsources production. <strong>20 years of manufacturing is the credibility anchor.</strong> It explains why we can do things others can't — custom at any scale, no minimums, full control.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why "What We Believe" comes second</h3>
+        <p class="decision-why">
+          After establishing credibility, we earn the right to share philosophy. <strong>"Corporate gifting isn't swag"</strong> — this reframes how prospects should think about the category. It positions us before we pitch.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why the CTA is inside section 03, not separate</h3>
+        <p class="decision-why">
+          A floating "Contact Us" block at the bottom feels like an ad. <strong>The button inside "How We Work" feels like a natural next step</strong> — you've learned who we are, now see how we actually work together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work -->
+  <section class="slide">
+    <div class="slide-content">
+      <span class="page-badge">How We Work</span>
+      <h2>Why this structure?</h2>
+
+      <div class="decision">
+        <h3>Why "How We Work" instead of "How It Works"</h3>
+        <p class="decision-why">
+          "How It Works" sounds like a vending machine. <strong>"How We Work" implies partnership</strong> — you're not using a system, you're working with people.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why the journey bar is minimal</h3>
+        <p class="decision-why">
+          Fancy step indicators with icons and colors scream "sales funnel." <strong>Simple numbers with a thin line feel like a timeline, not a process.</strong> It says: this is how things naturally unfold.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why "Your Vision → Their Wow"</h3>
+        <p class="decision-why">
+          The journey starts with the customer ("Your Vision") and ends with their recipient ("Their Wow"). <strong>We're invisible in the middle</strong> — "Our Design" and "Your Brand" are just service steps. The emotional payoff belongs to them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Paths -->
+  <section class="slide slide-dark">
+    <div class="slide-content">
+      <h2>Why two equal paths?</h2>
+
+      <div class="decision">
+        <h3>Why not "Basic vs Premium" or "Starter vs Enterprise"</h3>
+        <p class="decision-why">
+          Tiered naming creates hierarchy — one option looks cheap, the other expensive. <strong>"Self-Service" and "Full Service" are just different ways to work.</strong> Neither is better. The busy CMO who orders one gift and the events team ordering 500 both get the same quality.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why timing is in the subtitle, not the title</h3>
+        <p class="decision-why">
+          "5+ days" and "10+ days" are practical details, not selling points. <strong>Leading with "Effortless Gifting" vs "We Handle Everything" speaks to mindset</strong> — do you want control or convenience? The timeline is secondary.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why 3 benefits per card, not 5-6</h3>
+        <p class="decision-why">
+          Long feature lists invite comparison shopping. <strong>Three points are scannable and memorable.</strong> Each benefit answers one question: What do I get? How personalized? What's the effort?
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why "Ideal for" at the bottom</h3>
+        <p class="decision-why">
+          Instead of telling people which to choose, we describe who chooses each. <strong>Visitors self-select:</strong> "Quick gifts, tight timelines" — that's me. "Flagship events, large campaigns" — that's me. No judgment, just fit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Flow -->
+  <section class="slide">
+    <div class="slide-content">
+      <h2>Why this page flow?</h2>
+
+      <div class="decision">
+        <h3>Why Who We Are → How We Work</h3>
+        <p class="decision-why">
+          Trust before transaction. <strong>You learn who we are, then how to work with us.</strong> The button at the end of Who We Are ("See How We Work Together") creates a natural bridge — not a hard sell, just curiosity.
+        </p>
+      </div>
+
+      <div class="decision">
+        <h3>Why "Not Sure Which Path?" exists</h3>
+        <p class="decision-why">
+          Some visitors will freeze at a choice. <strong>"Start with self-service, switch anytime"</strong> removes the pressure. And "10-minute call" makes the human option feel low-commitment, not salesy.
+        </p>
+      </div>
+
+      <div class="compare">
+        <div class="compare-box before">
+          <div class="compare-label">Old flow</div>
+          <div class="compare-text">About (features) → Contact</div>
+        </div>
+        <div class="compare-box after">
+          <div class="compare-label">New flow</div>
+          <div class="compare-text">Who We Are (story) → How We Work (paths) → Their choice</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

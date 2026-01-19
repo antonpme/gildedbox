@@ -1,0 +1,225 @@
+{
+  "fileName": "B1: Branding / GildedBox",
+  "textStyles": [
+    {
+      "name": "Hedings/BP: XL/H1 - Hero",
+      "fontFamily": "Noto Serif",
+      "fontWeight": "SemiBold",
+      "fontSize": 52,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "TITLE"
+    },
+    {
+      "name": "Hedings/BP: XL/H2 - Section",
+      "fontFamily": "Noto Serif",
+      "fontWeight": "Regular",
+      "fontSize": 40,
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.5
+      },
+      "textCase": "TITLE"
+    },
+    {
+      "name": "Hedings/BP: XL/H3 - Block",
+      "fontFamily": "Noto Serif",
+      "fontWeight": "Regular",
+      "fontSize": 32,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1
+      },
+      "textCase": "TITLE"
+    },
+    {
+      "name": "Hedings/BP: XL/H4- 400",
+      "fontFamily": "Noto Serif",
+      "fontWeight": "Regular",
+      "fontSize": 22,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1
+      },
+      "textCase": "TITLE"
+    },
+    {
+      "name": "Hedings/BP: XL/H4- 600",
+      "fontFamily": "Noto Serif",
+      "fontWeight": "SemiBold",
+      "fontSize": 22,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1
+      },
+      "textCase": "TITLE"
+    },
+    {
+      "name": "Body/BP: XL/Lead - 300",
+      "fontFamily": "Inter",
+      "fontWeight": "Light",
+      "fontSize": 22,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 2
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Lead - 400",
+      "fontFamily": "Inter",
+      "fontWeight": "Regular",
+      "fontSize": 22,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 2
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Base - 300",
+      "fontFamily": "Inter",
+      "fontWeight": "Light",
+      "fontSize": 16,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.30000001192092896
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Base - 400",
+      "fontFamily": "Inter",
+      "fontWeight": "Regular",
+      "fontSize": 16,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.30000001192092896
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Base - 600",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 16,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.30000001192092896
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Small - 300",
+      "fontFamily": "Inter",
+      "fontWeight": "Light",
+      "fontSize": 14,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Small - 400",
+      "fontFamily": "Inter",
+      "fontWeight": "Regular",
+      "fontSize": 14,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Small - 600",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 14,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Footnotes - 300",
+      "fontFamily": "Inter",
+      "fontWeight": "Light",
+      "fontSize": 12,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Footnotes - 400",
+      "fontFamily": "Inter",
+      "fontWeight": "Regular",
+      "fontSize": 12,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Body/BP: XL/Footnotes - 600",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 12,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0.5
+      },
+      "textCase": "ORIGINAL"
+    },
+    {
+      "name": "Buttons/BP: XL/Medium",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 14,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1.2999999523162842
+      },
+      "textCase": "UPPER"
+    },
+    {
+      "name": "Buttons/BP: XL/Large",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 16,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1.5
+      },
+      "textCase": "UPPER"
+    },
+    {
+      "name": "Buttons/BP: XL/Small",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 12,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1
+      },
+      "textCase": "UPPER"
+    },
+    {
+      "name": "Top-Menu/BP: XL/Level One",
+      "fontFamily": "Inter",
+      "fontWeight": "Semi Bold",
+      "fontSize": 14,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 1.2999999523162842
+      },
+      "textCase": "UPPER"
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About (Magazine) | GildedBox</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* ============================================
+       MAGAZINE LAYOUT - Asymmetric editorial style
+       ============================================ */
+
+    .mag-section {
+      padding: 100px 0;
+    }
+
+    /* Opening spread - big quote left, intro right */
+    .mag-opening {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+      min-height: 60vh;
+    }
+
+    @media (max-width: 991px) {
+      .mag-opening {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+    }
+
+    .mag-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--color-text-primary);
+    }
+
+    .mag-quote .highlight {
+      background: linear-gradient(180deg, transparent 60%, rgba(59, 130, 246, 0.15) 60%);
+    }
+
+    .mag-intro p {
+      font-size: 1.125rem;
+      line-height: 1.9;
+      color: var(--color-text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .mag-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Article block - sidebar + main content */
+    .mag-article {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 60px;
+      max-width: 1000px;
+    }
+
+    @media (max-width: 767px) {
+      .mag-article {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .mag-sidebar {
+      position: sticky;
+      top: 120px;
+      align-self: start;
+    }
+
+    .mag-sidebar-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gb-blue);
+      margin-bottom: 12px;
+    }
+
+    .mag-sidebar-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      line-height: 1.4;
+    }
+
+    .mag-body p {
+      font-size: 1.0625rem;
+      line-height: 1.9;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .mag-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Pullquote - full width interruption */
+    .mag-pullquote {
+      padding: 80px 0;
+      text-align: center;
+      background-color: var(--color-zinc-900);
+    }
+
+    .mag-pullquote blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-white);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Features grid - magazine card layout */
+    .mag-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background-color: var(--color-zinc-200);
+    }
+
+    @media (max-width: 767px) {
+      .mag-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mag-feature {
+      background-color: var(--color-white);
+      padding: 48px 40px;
+    }
+
+    .mag-feature-number {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--color-zinc-200);
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    .mag-feature h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .mag-feature p {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    /* Two paths - editorial comparison */
+    .mag-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+    }
+
+    @media (max-width: 767px) {
+      .mag-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mag-compare-item {
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mag-compare-item:first-child {
+      background-color: var(--color-white);
+    }
+
+    .mag-compare-item:last-child {
+      background-color: var(--color-zinc-900);
+      color: var(--color-white);
+    }
+
+    .mag-compare-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gb-blue);
+      margin-bottom: 20px;
+    }
+
+    .mag-compare-item:last-child .mag-compare-label {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .mag-compare-item h3 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .mag-compare-item:last-child h3 {
+      color: var(--color-white);
+    }
+
+    .mag-compare-item p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .mag-compare-item:last-child p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Trust strip */
+    .mag-trust {
+      padding: 48px 0;
+      border-top: 1px solid var(--color-zinc-200);
+      border-bottom: 1px solid var(--color-zinc-200);
+    }
+
+    .mag-trust-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 32px 56px;
+    }
+
+    .mag-trust span {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-zinc-400);
+    }
+
+    /* CTA block */
+    .mag-cta {
+      text-align: center;
+      padding: 120px 0;
+      background-color: var(--color-gb-blue);
+    }
+
+    .mag-cta h2 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 400;
+      color: var(--color-white);
+      margin-bottom: 32px;
+    }
+
+    .mag-cta .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mag-cta .btn-white {
+      background-color: var(--color-white);
+      color: var(--color-gb-blue);
+    }
+
+    .mag-cta .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--color-white);
+      color: var(--color-white);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo-dark.svg" alt="GildedBox">
+        </a>
+        <nav class="nav">
+          <a href="#" class="nav-link">Gifts</a>
+          <a href="#" class="nav-link">Portal</a>
+          <div class="nav-item">
+            <a href="#" class="nav-link active">Explore</a>
+            <div class="nav-dropdown">
+              <a href="who-we-are.html">Who We Are</a>
+              <a href="how-we-work.html">How We Work</a>
+              <a href="customer-stories.html">Customer Stories</a>
+              <a href="contact.html">Contact Us</a>
+            </div>
+          </div>
+        </nav>
+        <div class="header-ctas">
+          <a href="contact.html" class="nav-cta nav-cta-primary">Book a Meeting</a>
+          <a href="#" class="nav-cta nav-cta-secondary">Start Gifting</a>
+        </div>
+        <button class="nav-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero hero-short" style="background-image: url('https://cdn.gildedbox.com/img/home/craftsmanship.1686157961.jpg');">
+    <div class="hero-content">
+      <h1>Who We Are</h1>
+    </div>
+  </section>
+
+  <!-- Opening Spread -->
+  <section class="mag-section bg-white">
+    <div class="container">
+      <div class="mag-opening">
+        <p class="mag-quote">
+          A well-chosen gift does what emails and ads can't. It creates <span class="highlight">a moment</span>. A memory. A relationship that lasts.
+        </p>
+        <div class="mag-intro">
+          <p>We built GildedBox to help companies turn appreciation into something tangible, personal, and impossible to forget.</p>
+          <p>From start-ups with big dreams to the world's most recognized brands, we've perfected the artistry of corporate gifting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article: Our Craft -->
+  <section class="mag-section bg-light">
+    <div class="container">
+      <div class="mag-article">
+        <div class="mag-sidebar">
+          <span class="mag-sidebar-label">Our Craft</span>
+          <p class="mag-sidebar-title">Two Decades of Manufacturing Excellence</p>
+        </div>
+        <div class="mag-body">
+          <p>For over 20 years, we've been perfecting the art of custom manufacturing. What started as a passion for precision engineering has evolved into a full-scale production facility.</p>
+          <p>Today, our headquarters combines robotic automation, laser cutting, digital printing, and hand-finishing under one roof. No outsourcing. No middlemen. Complete control over every detail.</p>
+          <p>This is how we make every gift exceptional, whether you're ordering one or ten thousand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pullquote -->
+  <section class="mag-pullquote">
+    <div class="container">
+      <blockquote>"The right gift says what words sometimes can't: You matter to us."</blockquote>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="mag-features">
+    <div class="mag-feature">
+      <span class="mag-feature-number">01</span>
+      <h3>No Minimums</h3>
+      <p>Order one gift or ten thousand. Same quality, same attention to detail.</p>
+    </div>
+    <div class="mag-feature">
+      <span class="mag-feature-number">02</span>
+      <h3>Your Brand, Your Story</h3>
+      <p>Your colors, your logo, your message. Not a template with a logo slapped on.</p>
+    </div>
+    <div class="mag-feature">
+      <span class="mag-feature-number">03</span>
+      <h3>Design to Delivery</h3>
+      <p>We design, manufacture, personalize, and ship. All in-house.</p>
+    </div>
+  </section>
+
+  <!-- Two Paths Compare -->
+  <section class="mag-compare">
+    <div class="mag-compare-item">
+      <span class="mag-compare-label">Self-Service</span>
+      <h3>Effortless Gifting</h3>
+      <p>Browse gifts, upload your logo, get design suggestions, and order online. No calls needed. Ready in days.</p>
+      <a href="#" class="btn btn-secondary">Start Gifting</a>
+    </div>
+    <div class="mag-compare-item">
+      <span class="mag-compare-label">Full-Service</span>
+      <h3>Dedicated Support</h3>
+      <p>Work with a personal advisor for custom designs, complex campaigns, and hands-on support.</p>
+      <a href="contact.html" class="btn btn-white">Book a Meeting</a>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <section class="mag-trust bg-white">
+    <div class="container">
+      <div class="mag-trust-inner">
+        <span>Puma</span>
+        <span>Christie's</span>
+        <span>American Express</span>
+        <span>Samsung</span>
+        <span>Workday</span>
+        <span>Spotify</span>
+        <span>Oracle</span>
+        <span>Gulfstream</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mag-cta">
+    <div class="container">
+      <h2>Ready to create something memorable?</h2>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-white">Start Gifting</a>
+        <a href="contact.html" class="btn btn-outline">Book a Meeting</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/images/logo-white.svg" alt="GildedBox">
+          </div>
+          <p class="footer-tagline">For The Select Few, Envied By Most, Coveted By All</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="who-we-are.html">Who We Are</a></li>
+            <li><a href="how-we-work.html">How We Work</a></li>
+            <li><a href="customer-stories.html">Customer Stories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>1360 Abbott Ct.<br>Buffalo Grove, IL 60089</p>
+          <p><a href="tel:+18478010345">+1 (847) 801-0345</a></p>
+          <p><a href="mailto:connect@gildedbox.com">connect@gildedbox.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 The GildedBox Company. IPMedia Holdings, Inc.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

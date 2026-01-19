@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GildedBox - Nav Restructure Demo</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .demo-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f8f8;
+      padding: var(--space-xl);
+    }
+
+    .demo-content {
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .demo-logo {
+      margin-bottom: var(--space-lg);
+    }
+
+    .demo-logo img {
+      height: 40px;
+    }
+
+    .demo-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background-color: var(--color-gb-blue);
+      color: var(--color-white);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 5px;
+      margin-bottom: var(--space-md);
+    }
+
+    .demo-title {
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--color-black);
+      margin-bottom: var(--space-sm);
+      letter-spacing: -0.02em;
+    }
+
+    .demo-subtitle {
+      font-size: 1rem;
+      color: var(--color-zinc-500);
+      margin-bottom: var(--space-xl);
+    }
+
+    .demo-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: 0 auto;
+    }
+
+    .demo-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--color-white);
+      border: 1px solid var(--color-zinc-200);
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all var(--transition-normal);
+    }
+
+    .demo-card:hover {
+      border-color: var(--color-gb-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .demo-card-content {
+      text-align: left;
+      flex: 1;
+    }
+
+    .demo-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .demo-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-black);
+    }
+
+    .demo-card:hover .demo-card-title {
+      color: var(--color-gb-blue);
+    }
+
+    .demo-card-desc {
+      font-size: 0.8125rem;
+      color: var(--color-zinc-500);
+      margin: 0 0 8px 0;
+    }
+
+    .demo-card-notes {
+      font-size: 0.75rem;
+      color: var(--color-zinc-400);
+      margin: 0;
+      font-style: italic;
+    }
+
+    .demo-card-badge {
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background-color: var(--color-gb-blue);
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .demo-card-badge.placeholder {
+      background-color: var(--color-zinc-200);
+      color: var(--color-zinc-500);
+    }
+
+    .demo-card-badge.no-changes {
+      background-color: #f4f4f5;
+      color: #888;
+    }
+
+    .demo-footer {
+      margin-top: var(--space-xl);
+      font-size: 0.8125rem;
+      color: var(--color-zinc-400);
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-hero">
+    <div class="demo-content">
+      <div class="demo-logo">
+        <img src="assets/images/logo-dark.svg" alt="GildedBox">
+      </div>
+      <span class="demo-badge">Nav Restructure v2</span>
+      <h1 class="demo-title">EXPLORE Pages Demo</h1>
+      <p class="demo-subtitle">Review for Russell — January 16, 2026</p>
+
+      <nav class="demo-nav">
+        <a href="who-we-are.html" class="demo-card">
+          <div class="demo-card-content">
+            <div class="demo-card-header">
+              <h2 class="demo-card-title">Who We Are</h2>
+            </div>
+            <p class="demo-card-desc">Statement layout with numbered sections: Born from Craft, What We Believe, How We Work</p>
+            <p class="demo-card-notes">Renamed from "About". Focus on company story, not features. CTA integrated into final section. Figma typography.</p>
+          </div>
+          <span class="demo-card-badge">Ready</span>
+        </a>
+
+        <a href="how-we-work.html" class="demo-card">
+          <div class="demo-card-content">
+            <div class="demo-card-header">
+              <h2 class="demo-card-title">How We Work</h2>
+            </div>
+            <p class="demo-card-desc">Journey bar + Two paths (Self-Service vs Full Service)</p>
+            <p class="demo-card-notes">Renamed from "How It Works". 3 benefits per card, timing in subtitle, shared benefits in header.</p>
+          </div>
+          <span class="demo-card-badge">Ready</span>
+        </a>
+
+        <a href="customer-stories.html" class="demo-card">
+          <div class="demo-card-content">
+            <div class="demo-card-header">
+              <h2 class="demo-card-title">Customer Stories</h2>
+            </div>
+            <p class="demo-card-desc">Portfolio, testimonials, case studies</p>
+          </div>
+          <span class="demo-card-badge no-changes">No Changes</span>
+        </a>
+
+        <a href="contact.html" class="demo-card">
+          <div class="demo-card-content">
+            <div class="demo-card-header">
+              <h2 class="demo-card-title">Contact Us</h2>
+            </div>
+            <p class="demo-card-desc">Get in touch, book a meeting</p>
+          </div>
+          <span class="demo-card-badge no-changes">No Changes</span>
+        </a>
+      </nav>
+
+      <p class="demo-footer">
+        <a href="presentation.html" style="color: var(--color-gb-blue); text-decoration: none; font-weight: 500;">View Design Decisions Presentation →</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
